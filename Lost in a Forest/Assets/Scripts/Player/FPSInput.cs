@@ -4,9 +4,6 @@ using UnityEngine;
 
 public class FPSInput : MonoBehaviour
 {
-    // https://kaylousberg.itch.io/kaykit-forest/download/eyJleHBpcmVzIjoxNzk1NjY1MzQzLCJpZCI6MzQ2NDk5OX0%3D.HckIHfkFaU2chKw15e%2F%2FVcpMggY%3D
-    // 3D Assets
-    
     [Header("Movement")] 
     [SerializeField, Range(1.0f, 20.0f)] private float _speed = 5.0f;
     [SerializeField] private float _gravity = -9.81f;

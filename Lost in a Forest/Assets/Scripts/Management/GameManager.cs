@@ -5,6 +5,8 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager Instance;
+    
     [Header("Enemy Spawn")]
     public GameObject[] Enemies = new GameObject[3];
     private GameObject _enemy;
@@ -14,6 +16,21 @@ public class GameManager : MonoBehaviour
     private Vector3 _spawnPos;
     private bool _spawnEnemy;
     private Scene _scene;
+    
+    void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+            Debug.Log("New instance initialized...");
+        }
+        else if (Instance != this)
+        {
+            Destroy(gameObject);
+            Debug.Log("Duplicate instance found and deleted...");
+        }
+    }
     
     void Start()
     {
