@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 [RequireComponent(typeof(CharacterController))]
 [AddComponentMenu("Control/FPS Input")]
 
@@ -18,11 +20,6 @@ public class FPSInput : MonoBehaviour
 
     private void Update()
     {
-        // Transform-based mvt = no collision!
-        // transform.Translate(
-        //     Input.GetAxis("Horizontal") * _speed * Time.deltaTime,
-        //     0.0f, 
-        //     Input.GetAxis("Vertical") * _speed * Time.deltaTime);
         if (Input.GetKeyDown(KeyCode.LeftShift))
         {
             _isRunning = !_isRunning;
@@ -46,5 +43,13 @@ public class FPSInput : MonoBehaviour
         movement = transform.TransformDirection(movement);
         
         _controller.Move(movement);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Load"))
+        {
+            SceneControl.Instance.ChangeScene("Cave");
+        }
     }
 }

@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Load
+  - Enemy
   layers:
   - Default
   - TransparentFX

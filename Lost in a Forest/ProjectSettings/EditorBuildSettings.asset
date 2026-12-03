@@ -6,8 +6,14 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Title.unity
+    guid: ae632780b4a0643558a5f47d2c0f1edf
+  - enabled: 1
     path: Assets/Scenes/Playground.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/Cave.unity
+    guid: 5fa452c83afcb4cab9d1d1538576cf67
   - enabled: 1
     path: Assets/Scenes/GameOver.unity
     guid: 16f56c2337fce429a922db7528df15b4

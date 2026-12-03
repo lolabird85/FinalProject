@@ -40,23 +40,39 @@ public class GameManager : MonoBehaviour
     
     void Update()
     {
-        switch (_scene.name)
+        switch (_scene.buildIndex)
         {
-            case "Playground":
+            case 1:
             {
                 if (!_spawnEnemy)
                 {
-                    StartCoroutine(EnemySpawn(0, 3));
+                    StartCoroutine(EnemySpawn(0, 5));
                 }
                 break;
             }
-            case "GameOver":
+            case 2:
+            {
+                if (!_spawnEnemy)
+                {
+                    StartCoroutine(EnemySpawn(1, 4));
+                }
+                break;
+            }
+            case 3:
+            {
+                if (!_spawnEnemy)
+                {
+                    StartCoroutine(EnemySpawn(2, 3));
+                }
+                break;
+            }
+            case 4:
             {
                 StopAllCoroutines();
                 break;
             }
             default:
-                Debug.Log("Default case");
+                Debug.Log("Default");
                 StopAllCoroutines();
                 break;
         }
@@ -65,7 +81,7 @@ public class GameManager : MonoBehaviour
     IEnumerator EnemySpawn(int enemyNumber, int spawnInterval)
     {
         _spawnEnemy = true;
-        _spawnPosX = Random.Range(_player.transform.position.x - 10.0f, _player.transform.position.x + 10.0f);
+        _spawnPosX = Random.Range(_player.transform.position.x - 5.0f, _player.transform.position.x + 5.0f);
         _spawnPosZ = Random.Range(_player.transform.position.z - 30.0f, _player.transform.position.z - 10.0f);
         _spawnPos =  new Vector3(_spawnPosX, 3.0f, _spawnPosZ);
         Debug.Log("In coroutine");
