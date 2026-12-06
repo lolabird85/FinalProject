@@ -51,5 +51,10 @@ public class FPSInput : MonoBehaviour
         {
             SceneControl.Instance.ChangeScene("Cave");
         }
+        if (other.gameObject.CompareTag("Enemy"))
+        {
+            SceneManager.LoadScene("GameOver");
+            Debug.Log("Trigger successful!");
+        }
     }
 }

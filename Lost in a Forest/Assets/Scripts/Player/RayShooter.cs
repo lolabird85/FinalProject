@@ -57,8 +57,7 @@ public class RayShooter : MonoBehaviour
         GUI.contentColor = Color.crimson;
         GUI.Label(new Rect(posX, posY, size, size), ":3");
     }
-
-    // position rn is arbitrary, will eventually become the hit point when called
+    
     private IEnumerator ArrowHit(Vector3 position)
     {
         GameObject arrow = Instantiate(_arrowPrefab, position, Quaternion.LookRotation(-transform.forward));

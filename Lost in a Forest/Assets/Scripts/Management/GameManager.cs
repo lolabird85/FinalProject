@@ -40,9 +40,9 @@ public class GameManager : MonoBehaviour
     
     void Update()
     {
-        switch (_scene.buildIndex)
+        switch (_scene.name)
         {
-            case 1:
+            case "Playground":
             {
                 if (!_spawnEnemy)
                 {
@@ -50,7 +50,7 @@ public class GameManager : MonoBehaviour
                 }
                 break;
             }
-            case 2:
+            case "Cave":
             {
                 if (!_spawnEnemy)
                 {
@@ -58,15 +58,15 @@ public class GameManager : MonoBehaviour
                 }
                 break;
             }
-            case 3:
+            case "DeadForest":
             {
                 if (!_spawnEnemy)
                 {
-                    StartCoroutine(EnemySpawn(2, 3));
+                    StartCoroutine(EnemySpawn(2, 3.5f));
                 }
                 break;
             }
-            case 4:
+            case "GameOver":
             {
                 StopAllCoroutines();
                 break;
@@ -78,7 +78,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    IEnumerator EnemySpawn(int enemyNumber, int spawnInterval)
+    IEnumerator EnemySpawn(int enemyNumber, float spawnInterval)
     {
         _spawnEnemy = true;
         _spawnPosX = Random.Range(_player.transform.position.x - 5.0f, _player.transform.position.x + 5.0f);
