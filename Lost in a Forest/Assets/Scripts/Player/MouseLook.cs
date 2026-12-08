@@ -33,34 +33,37 @@ public class MouseLook : MonoBehaviour
 
     private void Update()
     {
-        switch (_axes)
+        if (GameManager.Instance.State == Utilities.GameState.Play)
         {
-            case RotationAxes.MouseX:
-                transform.Rotate(
-                    0.0f, 
-                    Input.GetAxis("Mouse X") * _sensitivityHor, 
-                    0.0f);
-                break;
-            
-            case RotationAxes.MouseY:
-                _verRot -= Input.GetAxis("Mouse Y") * _sensitivityVer;
-                _verRot = Mathf.Clamp(_verRot, _minVer, _maxVer);
-                float horizontalRot = transform.localEulerAngles.y;
-                transform.localEulerAngles = new Vector3(
-                    _verRot, horizontalRot, 0.0f);
-                break;
-            
-            case RotationAxes.MouseXAndY:
-                _verRot -= Input.GetAxis("Mouse Y") * _sensitivityVer;
-                _verRot = Mathf.Clamp(_verRot, _minVer, _maxVer);
-                float deltaX = Input.GetAxis("Mouse X") * _sensitivityHor;
-                horizontalRot = transform.localEulerAngles.y + deltaX;
-                transform.localEulerAngles = new Vector3(
-                    _verRot, horizontalRot, 0.0f);
-                break;
-            
-            default:
-                break;
+            switch (_axes)
+            {
+                case RotationAxes.MouseX:
+                    transform.Rotate(
+                        0.0f,
+                        Input.GetAxis("Mouse X") * _sensitivityHor,
+                        0.0f);
+                    break;
+
+                case RotationAxes.MouseY:
+                    _verRot -= Input.GetAxis("Mouse Y") * _sensitivityVer;
+                    _verRot = Mathf.Clamp(_verRot, _minVer, _maxVer);
+                    float horizontalRot = transform.localEulerAngles.y;
+                    transform.localEulerAngles = new Vector3(
+                        _verRot, horizontalRot, 0.0f);
+                    break;
+
+                case RotationAxes.MouseXAndY:
+                    _verRot -= Input.GetAxis("Mouse Y") * _sensitivityVer;
+                    _verRot = Mathf.Clamp(_verRot, _minVer, _maxVer);
+                    float deltaX = Input.GetAxis("Mouse X") * _sensitivityHor;
+                    horizontalRot = transform.localEulerAngles.y + deltaX;
+                    transform.localEulerAngles = new Vector3(
+                        _verRot, horizontalRot, 0.0f);
+                    break;
+
+                default:
+                    break;
+            }
         }
     }
 }

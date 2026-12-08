@@ -23,10 +23,13 @@ public class BaseEnemy : MonoBehaviour
 
     void Update()
     {
-        if (_isAlive)
+        if (GameManager.Instance.State == Utilities.GameState.Play)
         {
-            transform.LookAt(_player.transform);
-            transform.Translate(Time.deltaTime * _speed * Vector3.forward);
+            if (_isAlive)
+            {
+                transform.LookAt(_player.transform);
+                transform.Translate(Time.deltaTime * _speed * Vector3.forward);
+            }
         }
     }
 

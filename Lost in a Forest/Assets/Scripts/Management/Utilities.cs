@@ -6,6 +6,7 @@ public static class Utilities
     {
         Play,
         Pause,
+        Title,
         GameOver,
         Win,
         Dialogue

@@ -1,44 +1,31 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class SceneControl : MonoBehaviour
 {
-    public static SceneControl Instance;
-    public Scene CurrentScene;
-    public int SceneNumber;
-    
-    void Awake()
-    {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else if (Instance != this)
-        {
-            Destroy(gameObject);
-        }
-    }
-
-    void Start()
-    {
-        // Debug.Log(SceneNumber);
-        // SceneManager.sceneLoaded += OnSceneLoaded;
-        CurrentScene = SceneManager.GetActiveScene();
-        SceneNumber = CurrentScene.buildIndex;
-        Debug.Log(CurrentScene.name);
-        Debug.Log(SceneNumber);
-    }
-
-    // void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    // public static SceneControl Instance;
+    // public Scene CurrentScene;
+    // public int SceneNumber;
+    // private List<string> _sceneHistory;
+    //
+    // void Start()
     // {
-    //     SceneNumber += scene.buildIndex;
+    //     CurrentScene = SceneManager.GetActiveScene();
+    //     SceneNumber = CurrentScene.buildIndex;
+    //     Debug.Log(CurrentScene.name);
     //     Debug.Log(SceneNumber);
     // }
-    
-    public void ChangeScene(int index)
-    {
-        SceneManager.LoadScene(index);
-        Debug.Log(CurrentScene.name);
-        // Debug.Log(SceneNumber);
-    }
+    //
+    // public void TrackScene()
+    // {
+    //     _sceneHistory.Add(CurrentScene.name);
+    //     Debug.Log(CurrentScene.name);
+    //     Debug.Log(_sceneHistory.Count);
+    // }
+    //
+    // public void TitleScene()
+    // {
+    //     SceneManager.LoadScene(_sceneHistory.Count - _sceneHistory.Count);
+    // }
 }

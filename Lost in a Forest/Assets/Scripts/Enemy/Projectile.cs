@@ -11,6 +11,9 @@ public class Projectile : MonoBehaviour
     
     private void Update()
     {
-        transform.Translate(_speed * Time.deltaTime * Vector3.forward);
+        if (GameManager.Instance.State == Utilities.GameState.Play)
+        {
+            transform.Translate(_speed * Time.deltaTime * Vector3.forward);
+        }
     }
 }

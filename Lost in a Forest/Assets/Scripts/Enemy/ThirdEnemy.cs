@@ -15,25 +15,28 @@ public class ThirdEnemy : BaseEnemy
 
     private void Update()
     {
-        if (IsAlive)
+        if (GameManager.Instance.State == Utilities.GameState.Play)
         {
-            Ray ray = new Ray(transform.position, transform.forward);
-            if (Physics.SphereCast(ray, _sphereRadius, out RaycastHit hit, 100.0f))
+            if (IsAlive)
             {
-                if (hit.transform.CompareTag("Player"))
+                Ray ray = new Ray(transform.position, transform.forward);
+                if (Physics.SphereCast(ray, _sphereRadius, out RaycastHit hit, 100.0f))
                 {
-                    if (!_fireball)
+                    if (hit.transform.CompareTag("Player"))
                     {
-                        _fireball = Instantiate(_fireballPrefab,
-                            transform.TransformPoint(Vector3.forward * _obstacleRange),
-                            transform.rotation);
-                        _fireball = Instantiate(_fireballPrefab, 
-                            transform.TransformPoint(Vector3.left * _obstacleRange),
-                            transform.rotation);
-                        _fireball = Instantiate(_fireballPrefab, 
-                            transform.TransformPoint(Vector3.right * _obstacleRange),
-                            transform.rotation);
-                        Destroy(_fireball, 5.0f);
+                        if (!_fireball)
+                        {
+                            _fireball = Instantiate(_fireballPrefab,
+                                transform.TransformPoint(Vector3.forward * _obstacleRange),
+                                transform.rotation);
+                            _fireball = Instantiate(_fireballPrefab,
+                                transform.TransformPoint(Vector3.left * _obstacleRange),
+                                transform.rotation);
+                            _fireball = Instantiate(_fireballPrefab,
+                                transform.TransformPoint(Vector3.right * _obstacleRange),
+                                transform.rotation);
+                            Destroy(_fireball, 5.0f);
+                        }
                     }
                 }
             }

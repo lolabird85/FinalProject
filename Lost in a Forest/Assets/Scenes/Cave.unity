@@ -429,6 +429,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 217647036}
     m_Modifications:
+    - target: {fileID: 1042324552142820528, guid: 0a21d0c07b8444f06b4c7984ce268b81, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2163374905421014196, guid: 0a21d0c07b8444f06b4c7984ce268b81, type: 3}
       propertyPath: m_LocalScale.x
       value: 10
@@ -483,7 +487,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5000084446291250711, guid: 0a21d0c07b8444f06b4c7984ce268b81, type: 3}
       propertyPath: m_TagString
-      value: LoadPrev
+      value: Untagged
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

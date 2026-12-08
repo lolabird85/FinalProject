@@ -20,29 +20,32 @@ public class FPSInput : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.LeftShift))
+        if (GameManager.Instance.State == Utilities.GameState.Play)
         {
-            _isRunning = !_isRunning;
-        }
+            if (Input.GetKeyDown(KeyCode.LeftShift))
+            {
+                _isRunning = !_isRunning;
+            }
 
-        if (_isRunning)
-        {
-            _speed = 10.0f;
-        }
-        else
-        {
-            _speed = 5.0f;
-        }
-        float deltaX = Input.GetAxis("Horizontal") * _speed;
-        float deltaZ = Input.GetAxis("Vertical") * _speed;
+            if (_isRunning)
+            {
+                _speed = 10.0f;
+            }
+            else
+            {
+                _speed = 5.0f;
+            }
+            float deltaX = Input.GetAxis("Horizontal") * _speed;
+            float deltaZ = Input.GetAxis("Vertical") * _speed;
         
-        Vector3 movement = new(deltaX, 0.0f, deltaZ);
-        movement = Vector3.ClampMagnitude(movement, _speed);
-        movement.y = _gravity;
-        movement *= Time.deltaTime;
-        movement = transform.TransformDirection(movement);
+            Vector3 movement = new(deltaX, 0.0f, deltaZ);
+            movement = Vector3.ClampMagnitude(movement, _speed);
+            movement.y = _gravity;
+            movement *= Time.deltaTime;
+            movement = transform.TransformDirection(movement);
         
-        _controller.Move(movement);
+            _controller.Move(movement);
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -50,10 +53,7 @@ public class FPSInput : MonoBehaviour
         if (other.gameObject.CompareTag("LoadNext"))
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
-        }
-        else if (other.gameObject.CompareTag("LoadPrev"))
-        {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 1);
+            // SceneControl.Instance.TrackScene();
         }
         if (other.gameObject.CompareTag("Enemy"))
         {

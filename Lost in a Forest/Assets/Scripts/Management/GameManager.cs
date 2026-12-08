@@ -75,6 +75,7 @@ public class GameManager : MonoBehaviour
     
     void Start()
     {
+        State = Utilities.GameState.Play;
         _scene = SceneManager.GetActiveScene();
         SceneManager.sceneLoaded += OnSceneLoaded;
         _player = GameObject.FindGameObjectWithTag("Player");
@@ -83,8 +84,7 @@ public class GameManager : MonoBehaviour
         {
             heart.enabled = false;
         }
-
-        State = Utilities.GameState.Play;
+        // State = Utilities.GameState.Play;
     }
     
     void Update()
@@ -95,44 +95,45 @@ public class GameManager : MonoBehaviour
                 Utilities.GameState.Pause :
                 Utilities.GameState.Play;
         }
-        
-        switch (_scene.name)
+        if (State == Utilities.GameState.Play)
         {
-            case "Playground":
+            switch (_scene.name)
             {
-                if (!_spawnEnemy)
+                case "Playground":
                 {
-                    StartCoroutine(EnemySpawn(0, 5));
+                    if (!_spawnEnemy)
+                    {
+                        StartCoroutine(EnemySpawn(0, 5));
+                    }
+                    break;
                 }
-                break;
-            }
-            case "Cave":
-            {
-                if (!_spawnEnemy)
+                case "Cave":
                 {
-                    StartCoroutine(EnemySpawn(1, 4));
+                    if (!_spawnEnemy)
+                    {
+                        StartCoroutine(EnemySpawn(1, 4));
+                    }
+                    break;
                 }
-                break;
-            }
-            case "DeadForest":
-            {
-                if (!_spawnEnemy)
+                case "DeadForest":
                 {
-                    StartCoroutine(EnemySpawn(2, 3.5f));
+                    if (!_spawnEnemy)
+                    {
+                        StartCoroutine(EnemySpawn(2, 3.5f));
+                    }
+                    break;
                 }
-                break;
+                case "GameOver":
+                {
+                    StopAllCoroutines();
+                    break;
+                }
+                default:
+                    Debug.Log("Default");
+                    StopAllCoroutines();
+                    break;
             }
-            case "GameOver":
-            {
-                StopAllCoroutines();
-                break;
-            }
-            default:
-                Debug.Log("Default");
-                StopAllCoroutines();
-                break;
         }
-        
     }
 
     IEnumerator EnemySpawn(int enemyNumber, float spawnInterval)

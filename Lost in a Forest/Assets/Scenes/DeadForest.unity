@@ -4209,7 +4209,9 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 4065818245512905809, guid: c24a0d778d39042038e2e93507a8c901, type: 3}
+  _pauseMenu: {fileID: 0}
   Hearts: []
+  _killCount: {fileID: 0}
 --- !u!4 &1921117781
 Transform:
   m_ObjectHideFlags: 0
@@ -4847,7 +4849,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9040021109205713362, guid: 29229d3f2b006457b9f33cb94474bfd8, type: 3}
       propertyPath: m_TagString
-      value: LoadPrev
+      value: Untagged
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
