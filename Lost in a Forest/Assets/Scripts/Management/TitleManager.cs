@@ -13,7 +13,7 @@ public class TitleManager : MonoBehaviour
         //     Destroy(_gameManager);
         //     Debug.Log(_gameManager);
         // }
-        GameManager.Instance.State = Utilities.GameState.Title;
+        // GameManager.Instance.State = Utilities.GameState.Title;
     }
     void Update()
     {

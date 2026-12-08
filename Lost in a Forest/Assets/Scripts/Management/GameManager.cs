@@ -20,9 +20,6 @@ public class GameManager : MonoBehaviour
     private Scene _scene;
     
     [Header("UI")]
-    // [SerializeField] private TMP_Text _pauseUI;
-    // [SerializeField] private Button _continueButton;
-    // [SerializeField] private Button _quitButton;
     [SerializeField] private Canvas _pauseMenu;
     private Utilities.GameState _state;
     public Utilities.GameState State
@@ -57,6 +54,14 @@ public class GameManager : MonoBehaviour
             _killCount.SetText(Score.ToString());
         }
     }
+    
+    [Header("Win UI")]
+    [SerializeField] private TMP_Text _healthNum;
+    [SerializeField] private TMP_Text _scoreNum;
+    [SerializeField] private TMP_Text _finalNum;
+    [SerializeField] private Canvas _winCanvas;
+    
+    private int _finalScore;
 
     void Awake()
     {
@@ -84,6 +89,7 @@ public class GameManager : MonoBehaviour
         {
             heart.enabled = false;
         }
+        _winCanvas.enabled = false;
         // State = Utilities.GameState.Play;
     }
     
@@ -128,6 +134,24 @@ public class GameManager : MonoBehaviour
                     StopAllCoroutines();
                     break;
                 }
+
+                case "Safety":
+                {
+                    State = Utilities.GameState.Win;
+                    _winCanvas.enabled = true;
+                    StopAllCoroutines();
+                    foreach (Image heart in Hearts)
+                    {
+                        heart.enabled = false;
+                    }
+                    
+                    Health = Health * 2;
+                    _healthNum.SetText(Health.ToString());
+                    _finalScore = Score + Health + 50;
+                    _finalNum.SetText(_finalScore.ToString());
+                    break;
+                }
+                
                 default:
                     Debug.Log("Default");
                     StopAllCoroutines();

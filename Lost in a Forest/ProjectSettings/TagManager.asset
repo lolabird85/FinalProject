@@ -8,6 +8,7 @@ TagManager:
   - Enemy
   - LoadNext
   - LoadPrev
+  - God
   layers:
   - Default
   - TransparentFX

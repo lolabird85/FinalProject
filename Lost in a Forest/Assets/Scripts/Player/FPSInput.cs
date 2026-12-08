@@ -20,7 +20,7 @@ public class FPSInput : MonoBehaviour
 
     private void Update()
     {
-        if (GameManager.Instance.State == Utilities.GameState.Play)
+        if (GameManager.Instance.State == Utilities.GameState.Play || GameManager.Instance.State == Utilities.GameState.Win)
         {
             if (Input.GetKeyDown(KeyCode.LeftShift))
             {
@@ -65,6 +65,14 @@ public class FPSInput : MonoBehaviour
                 SceneManager.LoadScene("GameOver");
                 Debug.Log("Trigger successful!");
             }
+        }
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("God"))
+        {
+            GameManager.Instance.State = Utilities.GameState.Win;
         }
     }
 }
