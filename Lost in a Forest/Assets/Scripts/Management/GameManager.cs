@@ -2,6 +2,8 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
@@ -17,6 +19,45 @@ public class GameManager : MonoBehaviour
     private bool _spawnEnemy;
     private Scene _scene;
     
+    [Header("UI")]
+    // [SerializeField] private TMP_Text _pauseUI;
+    // [SerializeField] private Button _continueButton;
+    // [SerializeField] private Button _quitButton;
+    [SerializeField] private Canvas _pauseMenu;
+    private Utilities.GameState _state;
+    public Utilities.GameState State
+    {
+        get => _state;
+
+        set
+        {
+            _state = value;
+            _pauseMenu.enabled = State == Utilities.GameState.Pause;
+        }
+    }
+    
+    private int _health;
+    public int Health
+    {
+        get => _health;
+        set => _health = value;
+    }
+    
+    public Image[] Hearts;
+
+    [SerializeField] private TMP_Text _killCount;
+    
+    private int _score;
+    public int Score
+    {
+        get => _score;
+        set
+        {
+            _score = value;
+            _killCount.SetText(Score.ToString());
+        }
+    }
+
     void Awake()
     {
         if (Instance == null)
@@ -35,11 +76,26 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         _scene = SceneManager.GetActiveScene();
+        SceneManager.sceneLoaded += OnSceneLoaded;
         _player = GameObject.FindGameObjectWithTag("Player");
+        Health = 0;
+        foreach (Image heart in Hearts)
+        {
+            heart.enabled = false;
+        }
+
+        State = Utilities.GameState.Play;
     }
     
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+        {
+            State = State == Utilities.GameState.Play ?
+                Utilities.GameState.Pause :
+                Utilities.GameState.Play;
+        }
+        
         switch (_scene.name)
         {
             case "Playground":
@@ -76,6 +132,7 @@ public class GameManager : MonoBehaviour
                 StopAllCoroutines();
                 break;
         }
+        
     }
 
     IEnumerator EnemySpawn(int enemyNumber, float spawnInterval)
@@ -89,5 +146,30 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(spawnInterval);
         Debug.Log("Spawn complete");
         _spawnEnemy = false;
+    }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        Debug.Log("Scene change " + scene.name);
+        _scene = scene;
+        _player = GameObject.FindGameObjectWithTag("Player");
+    }
+    
+    public void GainHealth()
+    {
+        Health++;
+        for (int i = 0; i < Health; i++)
+        {
+            Hearts[i].enabled = true;
+        }
+    }
+
+    public void LoseHealth()
+    {
+        Health--;
+        if (Health >= 0 && Hearts[Health].enabled)
+        {
+            Hearts[Health].enabled = false;
+        }
     }
 }

@@ -12,7 +12,6 @@ public class SceneControl : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else if (Instance != this)
         {
@@ -22,17 +21,24 @@ public class SceneControl : MonoBehaviour
 
     void Start()
     {
+        // Debug.Log(SceneNumber);
+        // SceneManager.sceneLoaded += OnSceneLoaded;
         CurrentScene = SceneManager.GetActiveScene();
         SceneNumber = CurrentScene.buildIndex;
         Debug.Log(CurrentScene.name);
         Debug.Log(SceneNumber);
     }
 
-    public void ChangeScene(string sceneName)
+    // void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    // {
+    //     SceneNumber += scene.buildIndex;
+    //     Debug.Log(SceneNumber);
+    // }
+    
+    public void ChangeScene(int index)
     {
-        SceneManager.LoadScene(sceneName);
-        SceneNumber++;
+        SceneManager.LoadScene(index);
         Debug.Log(CurrentScene.name);
-        Debug.Log(SceneNumber);
+        // Debug.Log(SceneNumber);
     }
 }

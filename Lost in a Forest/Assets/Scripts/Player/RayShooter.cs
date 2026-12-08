@@ -11,7 +11,6 @@ public class RayShooter : MonoBehaviour
     private void Start()
     {
         _cam = GetComponent<Camera>();
-        // Lock cursor in center of screen and make invisible
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         _targetEnemy = GameObject.FindGameObjectWithTag("Enemy");
@@ -21,16 +20,12 @@ public class RayShooter : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
-            //Very middle of the screen
             Vector3 point = new Vector3(_cam.pixelWidth * 0.5f, _cam.pixelHeight * 0.5f, 0.0f);
             
-            // Give camera a point to create a ray (center of screen)
             Ray ray = _cam.ScreenPointToRay(point);
             
-            // Data structure for information retrieved by ray
             RaycastHit hit;
             
-            // out keyword: gives hit a value, updates variable (similar to ref)
             if (Physics.Raycast(ray, out hit))
             {
                 GameObject hitObj = hit.transform.gameObject;
@@ -40,6 +35,7 @@ public class RayShooter : MonoBehaviour
                 if (baseEnemy)
                 {
                     StartCoroutine(baseEnemy.DeathRoutine());
+                    GameManager.Instance.Score++;
                 }
 
             }

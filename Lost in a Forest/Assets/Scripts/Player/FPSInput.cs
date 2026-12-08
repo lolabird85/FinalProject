@@ -47,14 +47,24 @@ public class FPSInput : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Load"))
+        if (other.gameObject.CompareTag("LoadNext"))
         {
-            SceneControl.Instance.ChangeScene("Cave");
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        }
+        else if (other.gameObject.CompareTag("LoadPrev"))
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 1);
         }
         if (other.gameObject.CompareTag("Enemy"))
         {
-            SceneManager.LoadScene("GameOver");
-            Debug.Log("Trigger successful!");
+            // GameManager.Instance.Health--;
+            GameManager.Instance.LoseHealth();
+            Debug.Log("Health: " + GameManager.Instance.Health);
+            if (GameManager.Instance.Health < 0)
+            {
+                SceneManager.LoadScene("GameOver");
+                Debug.Log("Trigger successful!");
+            }
         }
     }
 }
