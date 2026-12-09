@@ -7,4 +7,5 @@ public class Credits
     // Archery set by yd on opengameart.org
     // 3D heart by JeremyWoods on opengameart.org
     // 2D heart by knik1985 on opengameart.org
+    // Music from Chicory: A Colorful Tale by Lena Raine
 }

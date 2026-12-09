@@ -64,6 +64,10 @@ public class GameManager : MonoBehaviour
     
     private int _finalScore;
 
+    [Header("Lose UI")] 
+    [SerializeField] private Canvas _gameOverCanvas;
+    [SerializeField] private TMP_Text _loserScore;
+
     void Awake()
     {
         if (Instance == null)
@@ -91,6 +95,7 @@ public class GameManager : MonoBehaviour
             heart.enabled = false;
         }
         _winCanvas.enabled = false;
+        _gameOverCanvas.enabled = false;
         // State = Utilities.GameState.Play;
     }
     
@@ -132,6 +137,10 @@ public class GameManager : MonoBehaviour
                 }
                 case "GameOver":
                 {
+                    _gameOverCanvas.enabled = true;
+                    _pauseMenu.enabled = false;
+                    _scoreCanvas.enabled = false;
+                    _loserScore.SetText(Score.ToString());
                     StopAllCoroutines();
                     break;
                 }
@@ -151,7 +160,6 @@ public class GameManager : MonoBehaviour
                 }
                 
                 default:
-                    Debug.Log("Default");
                     StopAllCoroutines();
                     break;
             }

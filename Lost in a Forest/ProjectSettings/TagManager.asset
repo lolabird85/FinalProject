@@ -8,7 +8,7 @@ TagManager:
   - Enemy
   - LoadNext
   - LoadPrev
-  - God
+  - Pickup
   layers:
   - Default
   - TransparentFX

@@ -6,6 +6,7 @@ public class BaseEnemy : MonoBehaviour
     private GameObject _player;
     [SerializeField] private float _speed;
     private MeshRenderer _mr;
+    private AudioSource _source;
 
     private bool _isAlive;
     public bool IsAlive
@@ -19,10 +20,12 @@ public class BaseEnemy : MonoBehaviour
         _player = GameObject.FindGameObjectWithTag("Player");
         IsAlive = true;
         _mr = GetComponent<MeshRenderer>();
+        _source = GetComponent<AudioSource>();
     }
 
     void Update()
     {
+        _source.enabled = GameManager.Instance.State == Utilities.GameState.Play;
         if (GameManager.Instance.State == Utilities.GameState.Play)
         {
             if (_isAlive)

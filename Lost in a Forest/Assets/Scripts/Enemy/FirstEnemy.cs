@@ -1,18 +1,10 @@
 using UnityEngine;
 
-public class FirstEnemy : MonoBehaviour
+public class FirstEnemy : BaseEnemy
 {
     [SerializeField] private float _obstacleRange;
     private readonly float _sphereRadius = 0.75f;
-
-    private bool _isAlive;
-
-    public bool IsAlive
-    {
-        get => _isAlive;
-        set => _isAlive = value;
-    }
-
+    
     private GameObject _fireball;
     [SerializeField] private GameObject _fireballPrefab;
 

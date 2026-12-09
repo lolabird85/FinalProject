@@ -7,6 +7,8 @@ public class RayShooter : MonoBehaviour
     private Camera _cam;
     [SerializeField] private GameObject _arrowPrefab;
     private GameObject _targetEnemy;
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioClip _arrowSound; 
 
     private void Start()
     {
@@ -14,6 +16,8 @@ public class RayShooter : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         _targetEnemy = GameObject.FindGameObjectWithTag("Enemy");
+        _audioSource = GetComponent<AudioSource>();
+        _audioSource.clip = _arrowSound;
     }
 
     private void Update()
@@ -24,6 +28,9 @@ public class RayShooter : MonoBehaviour
             Cursor.lockState = CursorLockMode.Locked;
             if (Input.GetMouseButtonDown(0))
             {
+                _audioSource.pitch = UnityEngine.Random.Range(1.0f, 1.4f);
+                _audioSource.volume = 0.3f;
+                _audioSource.PlayOneShot(_arrowSound);
                 Vector3 point = new Vector3(_cam.pixelWidth * 0.5f, _cam.pixelHeight * 0.5f, 0.0f);
 
                 Ray ray = _cam.ScreenPointToRay(point);

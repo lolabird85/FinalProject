@@ -10,12 +10,15 @@ public class FPSInput : MonoBehaviour
     [SerializeField, Range(1.0f, 20.0f)] private float _speed = 5.0f;
     [SerializeField] private float _gravity = -9.81f;
     private bool _isRunning = false;
+    private AudioSource _source;
+    [SerializeField] private AudioClip _heartSound;
     
     private CharacterController _controller;
 
     private void Start()
     {
         _controller = GetComponent<CharacterController>();
+        _source = GetComponent<AudioSource>();
     }
 
     private void Update()
@@ -66,13 +69,13 @@ public class FPSInput : MonoBehaviour
                 Debug.Log("Trigger successful!");
             }
         }
-    }
-
-    void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("God"))
+        if (other.gameObject.CompareTag("Pickup"))
         {
-            GameManager.Instance.State = Utilities.GameState.Win;
+            _source.clip = _heartSound;
+            _source.volume = 0.9f;
+            _source.pitch = 1.25f;
+            _source.Play();
+            Debug.Log("Playing heart");
         }
     }
 }
