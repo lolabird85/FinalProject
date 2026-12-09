@@ -3356,6 +3356,7 @@ GameObject:
   - component: {fileID: 1054492833}
   - component: {fileID: 1054492832}
   - component: {fileID: 1054492831}
+  - component: {fileID: 1054492835}
   m_Layer: 5
   m_Name: WinText
   m_TagString: Untagged
@@ -3455,6 +3456,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1054492835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1054492830}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8993a411a2c846dca8b4b2febf704c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DontDestroy
 --- !u!1001 &1066769542
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4501,6 +4514,7 @@ MonoBehaviour:
   _scoreNum: {fileID: 638321434}
   _finalNum: {fileID: 994096899}
   _winCanvas: {fileID: 1054492833}
+  _scoreCanvas: {fileID: 924248442}
 --- !u!114 &1429234552
 MonoBehaviour:
   m_ObjectHideFlags: 0

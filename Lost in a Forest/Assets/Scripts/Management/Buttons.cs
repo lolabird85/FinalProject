@@ -13,7 +13,6 @@ public class Buttons : MonoBehaviour
     {
         Continue.onClick.AddListener(ContinueButton);
         Controls.onClick.AddListener(DisplayControls);
-        // Restart.onClick.AddListener(RestartButton);
         Quit.onClick.AddListener(QuitButton);
         _controlText.enabled = false;
     }
@@ -27,11 +26,6 @@ public class Buttons : MonoBehaviour
     {
         _controlText.enabled = _controlText.enabled = !_controlText.enabled;
     }
-
-    // void RestartButton()
-    // {
-    //     _sceneControl.TitleScene();
-    // }
 
     void QuitButton()
     {

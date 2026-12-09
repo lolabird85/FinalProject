@@ -60,6 +60,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text _scoreNum;
     [SerializeField] private TMP_Text _finalNum;
     [SerializeField] private Canvas _winCanvas;
+    [SerializeField] private Canvas _scoreCanvas;
     
     private int _finalScore;
 
@@ -139,14 +140,11 @@ public class GameManager : MonoBehaviour
                 {
                     State = Utilities.GameState.Win;
                     _winCanvas.enabled = true;
+                    _scoreCanvas.enabled = false;
                     StopAllCoroutines();
-                    foreach (Image heart in Hearts)
-                    {
-                        heart.enabled = false;
-                    }
-                    
                     Health = Health * 2;
                     _healthNum.SetText(Health.ToString());
+                    _scoreNum.SetText(Score.ToString());
                     _finalScore = Score + Health + 50;
                     _finalNum.SetText(_finalScore.ToString());
                     break;
