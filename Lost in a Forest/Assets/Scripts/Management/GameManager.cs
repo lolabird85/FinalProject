@@ -117,6 +117,11 @@ public class GameManager : MonoBehaviour
         {
             switch (_scene.name)
             {
+                case "Title":
+                {
+                    State = Utilities.GameState.Title;
+                    break;
+                }
                 case "Playground":
                 {
                     if (!_spawnEnemy)
@@ -190,6 +195,10 @@ public class GameManager : MonoBehaviour
         Debug.Log("Scene change " + scene.name);
         _scene = scene;
         _player = GameObject.FindGameObjectWithTag("Player");
+        if (scene.name == "Playground")
+        {
+            State = Utilities.GameState.Play;
+        }
     }
     
     public void GainHealth()
