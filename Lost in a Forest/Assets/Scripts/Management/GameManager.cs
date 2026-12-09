@@ -9,6 +9,11 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
     
+    [Header("Audio")]
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioClip _hurtSound;
+    [SerializeField] private AudioClip _heartSound;
+    
     [Header("Enemy Spawn")]
     public GameObject[] Enemies = new GameObject[3];
     private GameObject _enemy;
@@ -85,6 +90,7 @@ public class GameManager : MonoBehaviour
     
     void Start()
     {
+        _audioSource = GetComponent<AudioSource>();
         State = Utilities.GameState.Play;
         _scene = SceneManager.GetActiveScene();
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -189,6 +195,10 @@ public class GameManager : MonoBehaviour
     public void GainHealth()
     {
         Health++;
+        _audioSource.clip = _heartSound;
+        _audioSource.volume = 0.9f;
+        _audioSource.pitch = 1.25f;
+        _audioSource.Play();
         for (int i = 0; i < Health; i++)
         {
             Hearts[i].enabled = true;
@@ -198,6 +208,9 @@ public class GameManager : MonoBehaviour
     public void LoseHealth()
     {
         Health--;
+        _audioSource.clip = _hurtSound;
+        _audioSource.pitch = Random.Range(0.9f, 1.1f);
+        _audioSource.Play();
         if (Health >= 0 && Hearts[Health].enabled)
         {
             Hearts[Health].enabled = false;
