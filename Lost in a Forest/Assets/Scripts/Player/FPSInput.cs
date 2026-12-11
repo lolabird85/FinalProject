@@ -20,7 +20,7 @@ public class FPSInput : MonoBehaviour
 
     private void Update()
     {
-        if (GameManager.Instance.State == Utilities.GameState.Play || GameManager.Instance.State == Utilities.GameState.Win)
+        if (GameManager.Instance.State == Utilities.GameState.Play)
         {
             if (Input.GetKeyDown(KeyCode.LeftShift))
             {
@@ -29,11 +29,11 @@ public class FPSInput : MonoBehaviour
 
             if (_isRunning)
             {
-                _speed = 10.0f;
+                _speed = 6.0f;
             }
             else
             {
-                _speed = 5.0f;
+                _speed = 3.0f;
             }
             float deltaX = Input.GetAxis("Horizontal") * _speed;
             float deltaZ = Input.GetAxis("Vertical") * _speed;

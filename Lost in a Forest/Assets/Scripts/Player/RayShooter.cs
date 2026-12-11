@@ -47,6 +47,8 @@ public class RayShooter : MonoBehaviour
                     {
                         StartCoroutine(baseEnemy.DeathRoutine());
                         GameManager.Instance.Score++;
+                        GameManager.Instance.EnemyCount--;
+                        Debug.Log(GameManager.Instance.EnemyCount);
                     }
                 }
             }

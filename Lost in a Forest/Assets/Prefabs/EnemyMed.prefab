@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7748f0688c5d741778278b4e93e2d262, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseEnemy
-  _speed: 3
+  _speed: 2.6
 --- !u!114 &7425375084950806022
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140,6 +140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22f09177d375c4afba7e36383a88c990, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FirstEnemy
+  _speed: 0
   _obstacleRange: 5
   _fireballPrefab: {fileID: 5611140963656621562, guid: ecbba74910a3b4598bcbe1faedfec316, type: 3}
 --- !u!82 &2288643884300363720

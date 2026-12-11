@@ -1,9 +1,11 @@
+using System;
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
+using Random = UnityEngine.Random;
 
 public class GameManager : MonoBehaviour
 {
@@ -23,6 +25,7 @@ public class GameManager : MonoBehaviour
     private Vector3 _spawnPos;
     private bool _spawnEnemy;
     private Scene _scene;
+    public int EnemyCount;
     
     [Header("UI")]
     [SerializeField] private Canvas _pauseMenu;
@@ -60,12 +63,27 @@ public class GameManager : MonoBehaviour
         }
     }
     
+    [SerializeField] private TMP_Text _timeDisplay;
+    private float _totalTime = 240;
+    public float TotalTime
+    {
+        get => _totalTime;
+        set
+        {
+            _totalTime = value;
+            float minutes = Mathf.Floor(_totalTime / 60);
+            float seconds = Mathf.Floor(_totalTime % 60);
+            _timeDisplay.text = String.Format("{0:0}:{1:00}", minutes, seconds);
+        }
+    }
+    
     [Header("Win UI")]
     [SerializeField] private TMP_Text _healthNum;
     [SerializeField] private TMP_Text _scoreNum;
     [SerializeField] private TMP_Text _finalNum;
     [SerializeField] private Canvas _winCanvas;
     [SerializeField] private Canvas _scoreCanvas;
+    [SerializeField] private TMP_Text _timeNum;
     
     private int _finalScore;
 
@@ -115,26 +133,37 @@ public class GameManager : MonoBehaviour
         }
         if (State == Utilities.GameState.Play)
         {
+            if (TotalTime > 0)
+            {
+                TotalTime -= Time.deltaTime;
+            }
+            else
+            {
+                SceneManager.LoadScene("GameOver");
+            }
+
             switch (_scene.name)
             {
                 case "Title":
                 {
                     State = Utilities.GameState.Title;
+                    _scoreCanvas.enabled = false;
                     break;
                 }
                 case "Playground":
                 {
-                    if (!_spawnEnemy)
+                    _scoreCanvas.enabled = true;
+                    if (!_spawnEnemy && EnemyCount <= 10)
                     {
-                        StartCoroutine(EnemySpawn(0, 5));
+                        StartCoroutine(EnemySpawn(0, 3.7f));
                     }
                     break;
                 }
                 case "Cave":
                 {
-                    if (!_spawnEnemy)
+                    if (!_spawnEnemy && EnemyCount <= 10)
                     {
-                        StartCoroutine(EnemySpawn(1, 4));
+                        StartCoroutine(EnemySpawn(1, 3.5f));
                     }
                     break;
                 }
@@ -142,7 +171,7 @@ public class GameManager : MonoBehaviour
                 {
                     if (!_spawnEnemy)
                     {
-                        StartCoroutine(EnemySpawn(2, 3.5f));
+                        StartCoroutine(EnemySpawn(2, 3.2f));
                     }
                     break;
                 }
@@ -165,7 +194,10 @@ public class GameManager : MonoBehaviour
                     Health = Health * 2;
                     _healthNum.SetText(Health.ToString());
                     _scoreNum.SetText(Score.ToString());
-                    _finalScore = Score + Health + 50;
+                    int intTotal = (int)TotalTime;
+                    intTotal = intTotal / 4;
+                    _timeNum.SetText(intTotal.ToString());
+                    _finalScore = Score + Health + 50 + intTotal;
                     _finalNum.SetText(_finalScore.ToString());
                     break;
                 }
@@ -180,11 +212,12 @@ public class GameManager : MonoBehaviour
     IEnumerator EnemySpawn(int enemyNumber, float spawnInterval)
     {
         _spawnEnemy = true;
-        _spawnPosX = Random.Range(_player.transform.position.x - 5.0f, _player.transform.position.x + 5.0f);
-        _spawnPosZ = Random.Range(_player.transform.position.z - 30.0f, _player.transform.position.z - 10.0f);
+        _spawnPosX = Random.Range(_player.transform.position.x - 4.0f, _player.transform.position.x + 4.0f);
+        _spawnPosZ = Random.Range(_player.transform.position.z - 13.0f, _player.transform.position.z - 10.0f);
         _spawnPos =  new Vector3(_spawnPosX, 3.0f, _spawnPosZ);
         Debug.Log("In coroutine");
         _enemy = Instantiate(Enemies[enemyNumber], _spawnPos, Quaternion.identity);
+        EnemyCount++;
         yield return new WaitForSeconds(spawnInterval);
         Debug.Log("Spawn complete");
         _spawnEnemy = false;

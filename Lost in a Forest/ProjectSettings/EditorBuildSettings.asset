@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: Assets/Scenes/DeadForest.unity
     guid: 0c95f2f82a736475f94f47d587e623ff
   - enabled: 1
+    path: Assets/Scenes/Transition.unity
+    guid: e185adfd909534b8cb4c06daba516a43
+  - enabled: 1
     path: Assets/Scenes/Safety.unity
     guid: 122477e3e52a1461cb2fcc4eab76fce3
   - enabled: 1

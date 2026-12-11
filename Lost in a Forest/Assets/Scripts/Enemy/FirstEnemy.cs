@@ -11,7 +11,7 @@ public class FirstEnemy : BaseEnemy
     private void Start()
     {
         IsAlive = true;
-        _obstacleRange = 3.0f;
+        _obstacleRange = 4.0f;
     }
 
     private void Update()
@@ -31,7 +31,7 @@ public class FirstEnemy : BaseEnemy
                             _fireball = Instantiate(_fireballPrefab,
                                 transform.TransformPoint(Vector3.forward * _obstacleRange),
                                 transform.rotation);
-                            Destroy(_fireball, 5.0f);
+                            Destroy(_fireball, 6.0f);
                         }
                     }
                 }

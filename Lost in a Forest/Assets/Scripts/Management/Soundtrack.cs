@@ -5,7 +5,6 @@ public class Soundtrack : MonoBehaviour
 {
     [SerializeField] private AudioSource _source;
     [SerializeField] private AudioClip _darkForest, _colorfulWorld;
-    [SerializeField] private float _fadeTime = 1.0f;
     
     void Start()
     {

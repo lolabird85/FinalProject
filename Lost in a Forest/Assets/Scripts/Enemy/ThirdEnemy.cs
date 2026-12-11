@@ -35,7 +35,7 @@ public class ThirdEnemy : BaseEnemy
                             _fireball = Instantiate(_fireballPrefab,
                                 transform.TransformPoint(Vector3.right * _obstacleRange),
                                 transform.rotation);
-                            Destroy(_fireball, 5.0f);
+                            Destroy(_fireball, 4.0f);
                         }
                     }
                 }
